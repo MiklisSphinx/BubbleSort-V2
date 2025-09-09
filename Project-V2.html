@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort Visualizer - Water & Lava Themes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            transition: background 0.5s ease;
+        }
+        
+        /* Water Theme */
+        .water-theme {
+            background: linear-gradient(to bottom, #00a2ff, #00a2ff, #00a2ff);
+        }
+        
+        /* Lava Theme */
+        .lava-theme {
+            background: linear-gradient(to bottom, #ff6600, #ff6600, #ff6600);
+        }
+        
+        /* Section 1 - Hero __aD with animated background */
+        section.hero {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .water-theme .hero {
+            background: linear-gradient(to bottom, #00a2ff, #00a2ff, #00a2ff);
+        }
+        
+        .lava-theme .hero {
+            background: linear-gradient(to bottom, #ff6600, #ff6600, #ff6600);
+        }
+        
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            color: white;
+            font-family: Helvetica, sans-serif;
+            font-size: 3.5rem;
+            animation: headerAnimation 3.5s infinite;
+            font-weight: bolder;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content button {
+            font-family: Helvetica, Arial, sans-serif;
+            padding: 20px 35px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 23px;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 12px 1px 0px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: none;
+            margin: 10px;
+        }
+        
+        .hero-content button:active {
+            transform: translateY(15px);
+            box-shadow: 0 8px 1px 0px rgba(0, 0, 0, 0.3);
+            scale: 1.1;
+        }
+        
+        .hero-content button:hover {
+            scale: 1.1;
+        }
+        
+        .theme-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .water-btn {
+            background: linear-gradient(to bottom, #00a2ff, #00a2ff) !important;
+        }
+        
+        .lava-btn {
+            background: linear-gradient(to bottom, #ff6600, #ff6600) !important;
+        }
+        
+        @keyframes headerAnimation {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(15px);
+                color: #ffffff;
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        /* Background Animation Circle :D */
+        .hero span {
+            position: absolute;
+            width: 325vh;
+            height: 325vh;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -75%);
+            background: #000000;
+            opacity: 0.5;
+        }
+        
+        .hero span:nth-child(1) {
+            border-radius: 45%;
+            animation: animate 5s linear infinite;
+        }
+        
+        .hero span:nth-child(2) {
+            border-radius: 40%;
+            animation: animate 10s linear infinite;
+        }
+        
+        .hero span:nth-child(3) {
+            border-radius: 42.5%;
+            animation: animate 10s linear infinite;
+        }
+        
+        @keyframes animate {
+            0% {
+                transform: translate(-50%, -75%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -75%) rotate(360deg);
+            }
+        }
+        
+        /* Bubble SOrt Visualizer */
+        section.bubble-sort {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .water-theme .bubble-sort {
+            background: linear-gradient(to bottom, #00a2ff, #00a2ff, #00a2ff);
+        }
+        
+        .lava-theme .bubble-sort {
+            background: linear-gradient(to bottom, #ff6600, #ff6600, #ff6600);
+        }
+        
+        .bubble-sort h2 {
+            font-size: 2.5rem;
+            font-family: Helvetica, Arial, sans-serif;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 19;
+        }
+        
+        .input-group label {
+            z-index: 19;
+            font-size: 1.2rem;
+            font-family: Helvetica, Arial, sans-serif;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .input-group input {
+            padding: 10px;
+            z-index: 19;
+            width: 80px;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .buttons {
+            z-index: 19;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .buttons button {
+            z-index: 19;
+            padding: 12px 24px;
+            border-radius: 5px;
+            border: none;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            background: white;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .buttons button:hover {
+            transform: scale(1.05);
+            background: #f0f0f0;
+        }
+        
+        .visualization {
+            z-index: 19;
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(228, 0, 0, 0.2);
+        }
+        
+        .array-container {
+            z-index: 19;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 200px;
+            gap: 10px;
+            padding: 1rem;
+        }
+        
+        .array-bar {
+            width: 50px;
+            margin: 0 2px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            position: relative;
+            transition: height 0.3s ease, background-color 0.3s ease;
+            z-index: 19;
+        }
+        
+        .water-theme .array-bar {
+            background: linear-gradient(to top, #0368cd, #00aaff);
+        }
+        
+        .lava-theme .array-bar {
+            background: linear-gradient(to top, #ff5500, #c76c03);
+        }
+        
+        .array-value {
+            position: absolute;
+            bottom: -25px;
+            font-weight: bold;
+            color: white;
+            font-family: Helvetica, Arial, sans-serif;
+            z-index: 19;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .water-theme .comparison {
+            background: linear-gradient(to top, #ffff00, #ffdd00) !important;
+        }
+        
+        .lava-theme .comparison {
+            background: linear-gradient(to top, #ffff00, #ffaa00) !important;
+        }
+        
+        .water-theme .swap {
+            background: linear-gradient(to top, #ff0000, #ff4400) !important;
+        }
+        
+        .lava-theme .swap {
+            background: linear-gradient(to top, #ff0000, #cc0000) !important;
+        }
+        
+        .water-theme .sorted {
+            background: linear-gradient(to top, #00ff00, #0db60d) !important;
+        }
+        
+        .lava-theme .sorted {
+            background: linear-gradient(to top, #00ff00, #00aa00) !important;
+        }
+        
+        .info-panel {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            color: white;
+            font-family: Helvetica, Arial, sans-serif;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            z-index: 19;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+            z-index: 19;
+        }
+        
+        .info-label {
+            z-index: 19;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .info-value {
+            z-index: 19;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        /*Span For CIrcle Design Bacground */
+        .bubble-sort span {
+            position: absolute;
+            bottom: -50vh;
+            left: -50vh;
+            width: 100vh;
+            height: 100vh;
+            border-radius: 42.5%;
+            animation: animate2 15s linear infinite;
+            z-index: 1;
+            opacity: 0.1;
+            background: #000000;
+        }
+        
+        .bubble-sort .span2 {
+            width: 110vh;
+            height: 110vh;
+            animation: animate2 10s linear infinite;
+            opacity: 0.15;
+            background: #000000; 
+        }
+        
+        /* Sea Creatures That Roaming LEft and Right {2D} */
+        .sea-creature {
+            position: absolute;
+            z-index: 9;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+            transition: opacity 0.5s ease;
+        }
+        
+        /* Water theme creatures */
+        .water-creature {
+            opacity: 1;
+        }
+        
+        .lava-creature {
+            opacity: 0;
+        }
+        
+        /* Lava theme creatures */
+        .lava-theme .water-creature {
+            opacity: 0;
+        }
+        
+        .lava-theme .lava-creature {
+            opacity: 1;
+        }
+        
+        /* ANIMATION and Positioning*/
+        .creature1 {
+            font-size: 180px;
+            bottom: 100px;
+            animation: swim 25s infinite both;
+        }
+        
+        .creature2 {
+            font-size: 80px;
+            bottom: 100px;
+            animation: swim 20s infinite both;
+            animation-delay: 5s;
+        }
+        
+        .creature3 {
+            font-size: 400px;
+            bottom: 410px;
+            animation: swim2 35s infinite both;
+        }
+
+        @keyframes swim {
+            0% {
+                left: -150px;
+                transform: scaleX(-1);
+            }
+            100% {
+                left: 100vw;
+                transform: scaleX(-1);
+            }
+        }
+
+        @keyframes swim2 {
+            0% {
+                right: -150px;
+                transform: scaleX(1);
+            }
+            100% {
+                right: 100vw;
+                transform: scaleX(1);
+            }
+        }
+        
+        /* RESPONSIVE DESIGN DESKTOP TO MOBILE */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content button {
+                padding: 15px 25px;
+                font-size: 18px;
+            }
+            
+            .bubble-sort h2 {
+                font-size: 2rem;
+            }
+            
+            .input-group input {
+                width: 60px;
+                font-size: 1rem;
+            }
+            
+            .array-bar {
+                width: 50px;
+            }
+            
+            .info-panel {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .creature1 {
+                font-size: 120px;
+            }
+            
+            .creature2 {
+                font-size: 60px;
+            }
+            
+            .creature3 {
+                font-size: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+            
+            .input-container {
+                gap: 0.5rem;
+            }
+            
+            .input-group input {
+                width: 50px;
+            }
+            
+            .array-bar {
+                width: 50px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .info-item {
+                min-width: 50px;
+            }
+            
+            .info-label {
+                font-size: 0.9rem;
+            }
+            
+            .info-value {
+                font-size: 1.3rem;
+            }
+            
+            .creature1 {
+                font-size: 200px;
+            }
+            
+            .creature2 {
+                font-size: 80px;
+            }
+            
+            .creature3 {
+                font-size: 400px;
+                bottom: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="water-theme">
+    <!-- Hero Section ANIMATED -->
+    <section class="hero">
+        <span></span>
+        <span></span>
+        <span></span>
+        <div class="hero-content">
+            <h1>🪼🫧Bubble Sort Visualizer🦀</h1>
+            <button onclick="scrollToSection()">Get Started🦑</button>
+            <div class="theme-buttons">
+                <button class="water-btn" onclick="setTheme('water')">Water Theme 🌊</button>
+                <button class="lava-btn" onclick="setTheme('lava')">Lava Theme 🌋</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bubble SOrt VIsulaize -->
+    <section class="bubble-sort" id="bubble-sort-section">
+        <!-- Water Theme Creatures -->
+        <div class="sea-creature water-creature creature1">🐡</div>
+        <div class="sea-creature water-creature creature2">🐟</div>
+        <div class="sea-creature water-creature creature3">🐋</div>
+        
+        <!-- Lava Theme Creatures -->
+        <div class="sea-creature lava-creature creature1">🦞</div>
+        <div class="sea-creature lava-creature creature2">🦐</div>
+        <div class="sea-creature lava-creature creature3">🦑</div>
+        
+        <h2>Bubble Sort Visualization</h2>
+            <!-- Value INput -->
+        <div class="input-container">
+            <div class="input-group">
+                <label>Value 1</label>
+                <input type="number" id="num1" class="number-input" value="5">
+            </div>
+            <div class="input-group">
+                <label>Value 2</label>
+                <input type="number" id="num2" class="number-input" value="3">
+            </div>
+            <div class="input-group">
+                <label>Value 3</label>
+                <input type="number" id="num3" class="number-input" value="8">
+            </div>
+            <div class="input-group">
+                <label>Value 4</label>
+                <input type="number" id="num4" class="number-input" value="1">
+            </div>
+            <div class="input-group">
+                <label>Value 5</label>
+                <input type="number" id="num5" class="number-input" value="6">
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button id="sort-btn" onclick="startSorting()">Start Sorting</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="randomize()">Randomize</button>
+        </div>
+        
+        <div class="visualization">
+            <div class="array-container" id="array-container">
+                <!-- ARRAY BAR GENERATED -->
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <div class="info-item">
+                <div class="info-label">Steps</div>
+                <div class="info-value" id="steps">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Time</div>
+                <div class="info-value" id="time">0.00s</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Status</div>
+                <div class="info-value" id="status">Ready</div>
+            </div>
+        </div>
+        
+        <!-- Bacgroun Animated -->
+        <span class="span1"></span>
+        <span class="span2"></span>
+    </section>
+
+    <script>
+        // EVERY VARIABLE FOR SORTING and More
+        let array = [], sorting = false, steps = 0, startTime, timerInterval;
+        let currentTheme = 'water';
+        
+        // Inietialize RESET
+        window.onload = function() {
+            randomize();
+        };
+        
+        // BACKGROUND THEMM LAVA AND WATERRR
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.className = theme + '-theme';
+        }
+        
+        // SCROLL FUNCTIONAL SMOOTH FOR A BETTER
+        function scrollToSection() {
+            document.getElementById("bubble-sort-section").scrollIntoView({ behavior: "smooth" });
+        }
+        
+        //Randomize Generator Using Random MAth and Floor
+        function randomize() {
+            if (sorting) return;
+            resetMetrics();
+            
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`num${i}`).value = Math.floor(Math.random() * 20) + 1;
+            }
+            
+            updateVisualization();
+            updateStatus("Ready");
+        }
+        
+        // Reset to Normal 3 to up
+        function reset() {
+            if (sorting) return;
+            resetMetrics();
+            
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`num${i}`).value = i * 3;
+            }
+            
+            updateVisualization();
+            updateStatus("Ready");
+        }
+        
+        // NUMBER RESET IF THE SORTING DONE
+        function resetMetrics() {
+            steps = 0;
+            document.getElementById("steps").textContent = "0";
+            document.getElementById("time").textContent = "0.00s";
+            clearInterval(timerInterval);
+        }
+        
+        // Update status
+        function updateStatus(status) {
+            document.getElementById("status").textContent = status;
+        }
+        
+        // UPDATING VISUALIZE
+        function updateVisualization() {
+            array = [];
+            for (let i = 1; i <= 5; i++) {
+                array.push(parseInt(document.getElementById(`num${i}`).value));
+            }
+            
+            const arrayContainer = document.getElementById("array-container");
+            arrayContainer.innerHTML = "";
+            const maxValue = Math.max(...array);
+            
+            array.forEach((value, index) => {
+                const barHeight = (value / maxValue) * 150;
+                const bar = document.createElement("div");
+                bar.className = "array-bar";
+                bar.style.height = `${barHeight}px`;
+                
+                const valueLabel = document.createElement("div");
+                valueLabel.className = "array-value";
+                valueLabel.textContent = value;
+                
+                bar.appendChild(valueLabel);
+                arrayContainer.appendChild(bar);
+            });
+        }
+        
+        // ITS STARTING SORTING
+        async function startSorting() {
+            if (sorting) return;
+            
+            // Reset steps to 0 when starting a new sort
+            steps = 0;
+            document.getElementById("steps").textContent = "0";
+            
+            sorting = true;
+            document.getElementById("sort-btn").disabled = true;
+            updateStatus("Sorting...");
+            startTime = new Date().getTime();
+            
+            timerInterval = setInterval(updateTimer, 100);
+            updateVisualization();
+            await bubbleSort();
+            
+            sorting = false;
+            document.getElementById("sort-btn").disabled = false;
+            updateStatus("Completed");
+            clearInterval(timerInterval);
+            updateTimer();
+        }
+        
+        // TIMER THE RUN FOR SORTING TIME
+        function updateTimer() {
+            const elapsedTime = (new Date().getTime() - startTime) / 1000;
+            document.getElementById("time").textContent = elapsedTime.toFixed(2) + "s";
+        }
+        
+        //THE ALGORITHM OFC WE USE BARS ITS HARD DO but Carry Thx to A.I he IMprove my Code a bit lol
+        async function bubbleSort() {
+            const bars = document.getElementsByClassName("array-bar");
+            const n = array.length;
+            let swapped;
+            
+            for (let i = 0; i < n - 1; i++) {
+                swapped = false;
+                
+                for (let j = 0; j < n - i - 1; j++) {
+                    bars[j].classList.add("comparison");
+                    bars[j + 1].classList.add("comparison");
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    
+                    if (array[j] > array[j + 1]) {
+                        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                        swapped = true;
+                        
+                        bars[j].classList.add("swap");
+                        bars[j + 1].classList.add("swap");
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                        
+                        const maxValue = Math.max(...array);
+                        bars[j].style.height = `${(array[j] / maxValue) * 150}px`;
+                        bars[j + 1].style.height = `${(array[j + 1] / maxValue) * 150}px`;
+                        
+                        bars[j].querySelector(".array-value").textContent = array[j];
+                        bars[j + 1].querySelector(".array-value").textContent = array[j + 1];
+                        await new Promise(resolve => setTimeout(resolve, 300));
+                        
+                        bars[j].classList.remove("swap");
+                        bars[j + 1].classList.remove("swap");
+                        
+                        steps++;
+                        document.getElementById("steps").textContent = steps;
+                    }
+                    
+                    bars[j].classList.remove("comparison");
+                    bars[j + 1].classList.remove("comparison");
+                }
+                
+                if (!swapped) break;
+                bars[n - i - 1].classList.add("sorted");
+            }
+            
+            for (let i = 0; i < n; i++) {
+                bars[i].classList.add("sorted");
+            }
+        }
+    </script>
+</body>
+</html>
